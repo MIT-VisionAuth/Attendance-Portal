@@ -1,0 +1,19 @@
+{
+  "model": "buffalo_l",
+  "threshold": 0.456,
+  "margin": 0.05,
+  "paths": {
+    "face_model": "models/buffalo_l",
+    "liveness_model": "models/antispoof/liveness.onnx",
+    "secrets_file": "config/secrets.toml",
+    "secret_key_file": "config/.secret_key",
+    "templates": "templates",
+    "css": "css",
+    "js": "js"
+  },
+  "supabase_buckets": {
+    "class_photos": "class-photos",
+    "od_proofs": "od-proofs"
+  },
+  "dashboard_url": "http://127.0.0.1:5500/Faculty-Dashboard/"
+}

@@ -1,0 +1,30 @@
+  <!-- Export + saved photos -->
+  <section id="rightSection" class="space-y-6">
+    <div class="neumorphic-card p-4 sm:p-5 space-y-4">
+      <h2 class="text-lg font-bold text-brand-dark">Export</h2>
+      <div>
+        <label for="emailTo" class="block text-sm font-semibold text-slate-600 mb-1">Email the summary to faculty (auto-filled, you can edit it)</label>
+        <input id="emailTo" type="email" style="color:#000000;-webkit-text-fill-color:#000000;caret-color:#000000" inputmode="email" autocomplete="email" placeholder="firstname.lastname@mitaoe.ac.in"
+               class="neumorphic-inset w-full px-4 py-3 text-base outline-none focus:ring-2 focus:ring-brand-hover border border-transparent">
+        <button id="emailBtn" class="neumorphic-button w-full mt-3">Send email report</button>
+        <p class="text-xs text-slate-500 mt-2">Sent from {{ sender }}</p>
+        <p id="emailMsg" class="text-sm mt-1" role="status"></p>
+      </div>
+      <!-- One Excel sheet: green = present, yellow = in photo but not identified, red = not in photo -->
+      <button id="saveBtn" type="button" class="neumorphic-button btn-primary w-full">Save attendance</button>
+      <p id="saveMsg" class="text-sm" role="status"></p>
+      <a id="exportBtn" href="{{ url_for('export_xlsx') }}" class="neumorphic-button btn-primary block w-full text-center opacity-50 pointer-events-none" aria-disabled="true">Download Excel sheet (.xlsx)</a>
+    </div>
+
+    <button id="clearBtn" class="neumorphic-button w-full !bg-purple-100 hover:!bg-purple-200">Clear session</button>
+
+    <!-- Saved class photos (hidden until one exists) -->
+    <div id="photosCard" class="neumorphic-card p-4 sm:p-5 hidden">
+      <h2 class="text-lg font-bold text-brand-dark mb-1">Saved class photos</h2>
+      <p class="text-xs text-slate-500 mb-3">Open the marked photo to find the yellow F1, F2… faces.</p>
+      <ul id="photoList" class="space-y-3"></ul>
+      <button id="deletePhotosBtn" class="neumorphic-button w-full mt-4 !text-red-700">Delete saved photos now</button>
+    </div>
+
+    <p class="text-xs text-slate-500 px-1">{{ db_count }} students registered in the face database · {{ student_count }} in the student list.</p>
+  </section>

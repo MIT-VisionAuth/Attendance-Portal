@@ -1,0 +1,30 @@
+<!-- One dialog for both: confirming a yellow face, and official duty (event / hackathon / conference) -->
+<dialog id="markDialog" class="neumorphic-card p-5 w-[min(92vw,28rem)] max-h-[90vh] overflow-y-auto backdrop:bg-black/40">
+  <form id="markForm" class="space-y-3" novalidate>
+    <h3 id="markTitle" class="text-lg font-bold text-brand-dark"></h3>
+    <p id="markIntro" class="text-sm text-slate-600"></p>
+    <div id="rowStudent">
+      <label for="markStudent" class="block text-sm font-semibold text-slate-600 mb-1">Who is this student?</label>
+      <select id="markStudent" style="color:#000000;-webkit-text-fill-color:#000000" class="neumorphic-inset w-full px-3 py-3 text-base outline-none focus:ring-2 focus:ring-brand-hover border border-transparent"></select>
+    </div>
+    <div id="rowCategory">
+      <label for="markCategory" class="block text-sm font-semibold text-slate-600 mb-1">Type of duty</label>
+      <select id="markCategory" style="color:#000000;-webkit-text-fill-color:#000000" class="neumorphic-inset w-full px-3 py-3 text-base outline-none focus:ring-2 focus:ring-brand-hover border border-transparent">
+        <option>Event</option><option>Hackathon</option><option>Conference</option><option>Other</option>
+      </select>
+    </div>
+    <div>
+      <label for="markReason" class="block text-sm font-semibold text-slate-600 mb-1">Reason (required)</label>
+      <textarea id="markReason" rows="3" maxlength="500" placeholder="Write a proper reason (at least 10 characters)" style="color:#000000;-webkit-text-fill-color:#000000" class="neumorphic-inset w-full px-3 py-3 text-base outline-none focus:ring-2 focus:ring-brand-hover border border-transparent"></textarea>
+    </div>
+    <div id="rowProof">
+      <label for="markProof" class="block text-sm font-semibold text-slate-600 mb-1">Proof (required): PDF or image, up to 5 MB</label>
+      <input id="markProof" type="file" accept=".pdf,image/jpeg,image/png,image/webp" class="block w-full text-sm text-slate-600">
+    </div>
+    <p id="markError" class="text-sm text-red-600" role="alert"></p>
+    <div class="grid grid-cols-2 gap-3">
+      <button type="button" id="markCancel" class="neumorphic-button">Cancel</button>
+      <button type="submit" id="markSubmit" class="neumorphic-button btn-primary">Save</button>
+    </div>
+  </form>
+</dialog>

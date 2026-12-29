@@ -1,0 +1,33 @@
+  <!-- Camera -->
+  <section id="camSection" class="space-y-5">
+    <div class="neumorphic-card p-3 sm:p-4">
+      <div class="relative neumorphic-inset !p-2 overflow-hidden">
+        <div id="stage" class="relative w-full aspect-[4/3] bg-slate-900 rounded-xl overflow-hidden" style="max-height:75vh">
+          <video id="video" class="absolute inset-0 w-full h-full object-contain" autoplay playsinline muted></video>
+          <!-- Overlay canvas: the server-annotated photo (green / yellow face boxes) is drawn here -->
+          <canvas id="overlay" class="absolute inset-0 w-full h-full object-contain pointer-events-none"></canvas>
+          <button id="rotateBtn" type="button" class="neumorphic-button" style="position:absolute;top:8px;right:8px;z-index:5;width:auto;padding:8px 12px;font-size:.85rem;display:none" aria-label="Switch between rear and front camera">&#x21bb; Rotate</button>
+          <div id="camMsg" class="absolute inset-0 grid place-items-center text-slate-300 text-sm text-center p-4">Allow camera access to begin</div>
+        </div>
+      </div>
+      <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <button id="autoBtn" class="neumorphic-button" disabled aria-pressed="false">Auto-scan: Off</button>
+        <button id="scanBtn" class="neumorphic-button btn-primary" disabled>Scan now</button>
+        <button id="uploadBtn" class="neumorphic-button">Upload photo</button>
+        <input id="fileInput" type="file" accept="image/*" multiple class="hidden">
+      </div>
+
+      <!-- Save-photo switch. OFF every time the page loads (never remembered): saving is always a conscious choice. -->
+      <label class="mt-4 flex items-start gap-3 cursor-pointer select-none">
+        <input id="savePhoto" type="checkbox" role="switch" class="peer sr-only">
+        <span aria-hidden="true" class="relative mt-0.5 h-7 w-12 shrink-0 rounded-full bg-slate-300 transition-colors peer-checked:bg-green-500 peer-focus-visible:ring-2 peer-focus-visible:ring-brand-hover after:absolute after:left-0.5 after:top-0.5 after:h-6 after:w-6 after:rounded-full after:bg-white after:shadow after:transition-transform after:content-[''] peer-checked:after:translate-x-5"></span>
+        <span class="text-sm">
+          <span class="block font-semibold text-slate-700">Save class photo for 36 hours</span>
+          <span class="block text-xs text-slate-500">Off by default. When on, photos you scan with “Scan now” or upload are stored for 36 hours from the moment they are captured, then deleted automatically. Auto-scan frames are never saved.</span>
+        </span>
+      </label>
+      <p id="scanInfo" class="mt-3 text-xs text-slate-500">Faces detected in the last scan: 0</p>
+    </div>
+
+    {% include "partials/roster.html" %}
+  </section>

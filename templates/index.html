@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Take attendance | VisionAuth{% endblock %}
+
+{% block content %}
+<div id="pageGrid" class="grid grid-cols-1 gap-5">
+  {% include "partials/class_details.html" %}
+  {% include "partials/camera.html" %}
+  {% include "partials/export.html" %}
+</div>
+{% include "partials/dialog_mark.html" %}
+{% endblock %}
+
+{% block scripts %}
+{% include "partials/page_config.html" %}
+<script src="{{ url_for('static', filename='js/core.js') }}"></script>
+<script src="{{ url_for('static', filename='js/camera.js') }}"></script>
+<script src="{{ url_for('static', filename='js/scanning.js') }}"></script>
+<script src="{{ url_for('static', filename='js/rows.js') }}"></script>
+<script src="{{ url_for('static', filename='js/mark-dialog.js') }}"></script>
+<script src="{{ url_for('static', filename='js/export-actions.js') }}"></script>
+<script src="{{ url_for('static', filename='js/subjects.js') }}"></script>
+<script src="{{ url_for('static', filename='js/class-picker.js') }}"></script>
+<script src="{{ url_for('static', filename='js/start.js') }}"></script>
+<script src="{{ url_for('static', filename='js/launch.js') }}"></script>
+{% endblock %}

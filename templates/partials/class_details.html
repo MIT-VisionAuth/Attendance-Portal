@@ -1,0 +1,46 @@
+  <!-- Class details (faculty + subject): first on mobile, above the camera -->
+  <section id="detailsSection" class="space-y-6">
+    <div class="neumorphic-card p-4 sm:p-5 space-y-4">
+      <div class="flex items-center justify-between gap-3">
+        <h2 class="text-lg font-bold text-brand-dark">Class details</h2>
+        <span id="classInfo" class="hidden shrink-0 rounded-full bg-white/70 px-3 py-1 text-xs font-bold text-brand-dark" role="status"></span>
+      </div>
+
+      <div>
+        <label for="facultySel" class="lbl">Faculty</label>
+        <select id="facultySel" class="fld">
+          <option value="">Select faculty…</option>
+          {% for f in faculty %}<option value="{{ f.name }}" data-email="{{ f.email }}">{{ f.name }}</option>{% endfor %}
+        </select>
+      </div>
+
+      <!-- Dept gets a fixed width that fits the longest code, e.g. CSE(AIML); Subject takes the rest -->
+      <div class="grid grid-cols-[minmax(0,1fr)_9.5rem] gap-3">
+        <div>
+          <label for="subjectSel" class="lbl">Subject</label>
+          <select id="subjectSel" class="fld"></select>      <!-- filled by the script -->
+        </div>
+        <div>
+          <label for="deptSel" class="lbl">Dept</label>
+          <select id="deptSel" class="fld"></select>
+        </div>
+      </div>
+
+      <!-- Session type: THEORY = whole division sits together, LAB = only the selected batch -->
+      <div>
+        <span class="lbl">Session</span>
+        <div id="sessionSwitch" role="group" aria-label="Session type" class="neumorphic-inset p-1 grid grid-cols-2 gap-1">
+          <button type="button" id="sessTheory" data-kind="theory" aria-pressed="true" class="rounded-xl px-3 py-2 text-sm font-bold transition">Theory</button>
+          <button type="button" id="sessLab" data-kind="lab" aria-pressed="false" class="rounded-xl px-3 py-2 text-sm font-bold transition">Lab</button>
+        </div>
+        <p id="sessionHint" class="mt-1 text-xs text-slate-500"></p>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2">
+        <div><label for="yearSel" class="lbl">Year</label><select id="yearSel" class="fld !px-2"></select></div>
+        <div><label for="divSel" class="lbl">Division</label><select id="divSel" class="fld !px-2"></select></div>
+        <div><label for="batchSel" class="lbl">Batch</label><select id="batchSel" class="fld !px-2"></select></div>
+      </div>
+      <p id="classWarn" class="hidden rounded-lg bg-amber-100 px-3 py-2 text-xs font-semibold text-amber-900"></p>
+    </div>
+  </section>

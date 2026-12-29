@@ -1,0 +1,12 @@
+<script>
+const EMBED = new URLSearchParams(location.search).has('embed');
+const DASHBOARD_ORIGINS = {{ dashboard_origins|tojson }};
+if (EMBED) document.body.classList.add('embed');
+/* Values filled in by the server */
+const SUBJECTS = {{ subjects|tojson }};                     // from the subjects table in Supabase
+const TREE = {{ class_tree|tojson }};                      // {dept: {name, years: {year: {label, divisions: {div: [batches]}}}}} from Supabase
+const URLS = { recognize: "{{ url_for('recognize') }}", email: "{{ url_for('email') }}",
+               clear: "{{ url_for('clear') }}", setClass: "{{ url_for('set_class') }}", deletePhotos: "{{ url_for('delete_photos') }}",
+               outside: "{{ url_for('outside') }}", confirmFace: "{{ url_for('confirm_face') }}", od: "{{ url_for('official_duty') }}", undo: "{{ url_for('undo') }}", xlsx: "{{ url_for('export_xlsx') }}" };
+
+</script>
