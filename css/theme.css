@@ -38,4 +38,23 @@ body.embed { background:#fff; min-height:0; }
 body.embed .rail, body.embed .topbar, body.embed .foot { display:none; }
 body.embed .shell { margin:0; min-height:0; }
 body.embed .shell main { padding:.5rem; }
-body.embed #detailsSection:not(.need-input) { display:none; }
+body.embed #detailsSection, body.embed .embed-hide { display:none; }
+body.embed #pageGrid { grid-template-columns:minmax(0,1fr); align-items:start; }
+body.embed #camSection, body.embed #embedSide { grid-column:auto; grid-row:auto; min-width:0; }
+@media (min-width:900px) { body.embed #pageGrid { grid-template-columns:repeat(2, minmax(0,1fr)); } }
+body.embed #stage { max-height:none !important; }
+body.embed #rosterList { max-height:none; overflow:visible; grid-template-columns:repeat(auto-fill, minmax(220px,1fr)); }
+/* compact camera buttons */
+body.embed #controls { display:flex; flex-wrap:wrap; align-items:center; gap:.9rem; }
+body.embed #controls > * { margin:0; }
+body.embed #controls .grid { display:flex; align-items:center; gap:.6rem; }
+body.embed #autoBtn, body.embed #uploadBtn { width:48px; height:48px; min-height:0; padding:0; border-radius:50%; font-size:0; }
+body.embed #autoBtn::before { content:"⟳"; font-size:1.5rem; }
+body.embed #uploadBtn::before { content:"⇧"; font-size:1.4rem; }
+body.embed #autoBtn[aria-pressed="true"] { background:#5b21b6; color:#fff; }
+body.embed #scanBtn { width:auto; min-height:0; padding:.45rem .9rem; font-size:.85rem; }
+body.embed #controls label { align-items:center; gap:.4rem; }
+body.embed #controls label .text-xs { display:none; }
+body.embed #controls label .text-sm { font-size:.78rem; }
+body.embed #clearBtn { width:auto; min-height:0; margin-left:auto; padding:.45rem .9rem; font-size:.85rem; }
+body.embed #classWarn { width:100%; }

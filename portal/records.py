@@ -58,7 +58,8 @@ def email():
 
 IST = timezone(timedelta(hours=5, minutes=30))
 PERIODS = ["08:30-09:25", "09:25-10:20", "10:30-11:25", "12:20-13:15",
-           "13:15-14:10", "14:10-15:05", "15:10-16:00", "16:00-16:50"]      # slot 1..8
+           "13:15-14:10", "14:10-15:05", "15:10-16:00", "16:00-16:50",
+           "16:55-17:45", "17:45-18:25"]      # slot 1..10
 
 
 def _key(text):
@@ -119,6 +120,8 @@ def _marks(st, lists, session_id, faculty_id, students_in_session):
 def save_attendance():
     st, body = state(), request.get_json(silent=True) or {}
     klass = st["klass"]
+    if st.get("demo"):
+        return jsonify(error="Demo mode: attendance is not saved to Supabase."), 400
     if not core.class_chosen(klass):
         return jsonify(error=NEED_CLASS), 400
     if not (st["rows"] or st["marks"]):
@@ -134,7 +137,7 @@ def save_attendance():
         subject = st.get("subject_code") or _subject_code(body.get("subject", ""), lab, klass, dept)
         now = datetime.now(IST)
         key = {"p_dept": dept, "p_year": klass["year"], "p_division": klass["division"], "p_subject": subject,
-               "p_date": st.get("date") or now.date().isoformat(), "p_batch": klass["batch"] if lab else None,
+               "p_date": st.get("date") or now.date().isoformat(), "p_batch": klass["batch"] if lab else None, "p_extra": st.get("extra", False),
                "p_slot": next((i for i, x in enumerate(PERIODS, 1) if x[:5] == st.get("start")), _current_slot(now))}
         existing = store.table("attendance_sessions", "session_id", **{
             "dept_code": f"eq.{dept}", "year_of_study": f"eq.{klass['year']}", "division": f"eq.{klass['division']}",

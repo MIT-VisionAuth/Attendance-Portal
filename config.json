@@ -1,10 +1,10 @@
 {
   "model": "buffalo_l",
-  "threshold": 0.456,
+  "threshold": 0.556,
   "margin": 0.05,
   "paths": {
-    "face_model": "models/buffalo_l",
-    "liveness_model": "models/antispoof/liveness.onnx",
+    "face_model": "../models/buffalo_l",
+    "liveness_model": "../models/antispoof/liveness.onnx",
     "secrets_file": "config/secrets.toml",
     "secret_key_file": "config/.secret_key",
     "templates": "templates",

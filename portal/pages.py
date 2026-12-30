@@ -82,7 +82,7 @@ def launch():
     faculty = _faculty_from_token(body["token"]) if body.get("token") else None
     subject = next((s["subject_name"] for s in SUBJECT_ROWS if s["subject_code"] == q.get("subject")),
                    q.get("name", ""))
-    signature = (q.get("subject"), q.get("date"), q.get("start"), q.get("division"), q.get("batch"),
+    signature = (q.get("subject"), q.get("date"), q.get("start"), q.get("extra"), q.get("demo"), q.get("division"), q.get("batch"),
                  faculty and faculty["faculty_id"])
     if st.get("lecture") != signature:                  # a different lecture: never carry old scans over
         st["rows"].clear()
@@ -96,4 +96,6 @@ def launch():
     except ValueError:
         st["date"] = None
     st["start"] = q.get("start") or None
-    return jsonify(faculty=faculty["full_name"] if faculty else "", subject=subject, **_class(q))
+    st["extra"] = q.get("extra") == "1"
+    st["demo"] = q.get("demo") == "1"
+    return jsonify(faculty=faculty["full_name"] if faculty else "", subject=subject, demo=st["demo"], **_class(q))
