@@ -13,6 +13,7 @@ PURGE_EVERY_SECONDS = 15 * 60
 # Where the "Dashboard" link in the side bar goes
 DASHBOARD_URL = os.environ.get("DASHBOARD_URL", CONFIG["dashboard_url"])
 _u = urlsplit(DASHBOARD_URL)
+DASHBOARD_ORIGINS = sorted({f"{_u.scheme}://{_u.netloc}", f"{_u.scheme}://{_u.netloc.replace('127.0.0.1', 'localhost')}"})
 DASHBOARD_ORIGINS = sorted(set(DASHBOARD_ORIGINS) | set(CONFIG.get("extra_dashboard_origins", [])))
 # Set REQUIRE_LOGIN=1 when deployed: then only a signed-in faculty (from the dashboard) can use the portal
 REQUIRE_LOGIN = os.environ.get("REQUIRE_LOGIN") == "1"
